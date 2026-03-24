@@ -4,9 +4,9 @@
 
 ## ليه ناس بتنقل لـ Bruno؟
 
-### مارس 2026: Postman ألغى الـ Free Team Plan
+### Postman وتغييرات الـ Free Plan
 
-Postman أعلن إنه هيوقف الـ free team collaboration. الفرق المجانية محتاجة تدفع أو تنقل.
+Postman قيّد وغيّر الـ free team collaboration أكثر من مرة. الفرق الكبيرة محتاجة تدفع للتعاون الكامل - راجع [postman.com/pricing](https://www.postman.com/pricing) للسياسة الحالية.
 
 ### أسباب تانية
 

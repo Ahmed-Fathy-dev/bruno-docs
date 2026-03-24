@@ -10,7 +10,7 @@
 - المعلومات محفوظة على سيرفرات Postman
 - مفيش code review حقيقي للـ API requests
 
-في مارس 2026، Postman ألغى الـ free team collaboration وبدأ يطلب خطة مدفوعة لأي تعاون فريق.
+Postman قيّد الـ free team collaboration وبيطلب خطة مدفوعة لأي تعاون حقيقي في الفريق.
 
 ---
 

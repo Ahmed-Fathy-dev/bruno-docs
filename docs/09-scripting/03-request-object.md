@@ -4,9 +4,10 @@
 
 ## إيه هو `req`؟
 
-الـ `req` هو الـ object اللي بيمثل الـ HTTP request اللي على وشك يتبعت. بتقدر تعدّل فيه من الـ pre-request script قبل الإرسال.
+الـ `req` هو الـ object اللي بيمثل الـ HTTP request. بتقدر تقرأ بياناته من أي script، لكن **التعديل عليه مؤثر في Pre-request scripts فقط** - لأن الـ request بيكون اتبعت بالفعل وقت تشغيل الـ post-response script.
 
-متاح في: **Pre-request scripts فقط**
+متاح للقراءة في: **Pre-request و Post-response scripts**
+التعديل مؤثر في: **Pre-request scripts فقط**
 
 ---
 

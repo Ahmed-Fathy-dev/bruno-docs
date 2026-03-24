@@ -100,13 +100,23 @@ script:post-response {
 }
 ```
 
-### تخطي Request
+### تخطي Request الحالي
 
 ```javascript
 script:pre-request {
   const skipThis = bru.getVar("skipPaymentTests");
   if (skipThis === "true") {
-    bru.setNextRequest(null); // null = skip وخلص الـ collection
+    bru.runner.skipRequest(); // تخطي الـ request الحالي والكمّل للي بعده
+  }
+}
+```
+
+### إيقاف الـ Collection كاملاً
+
+```javascript
+script:post-response {
+  if (res.getStatus() === 500) {
+    bru.runner.stopExecution(); // وقّف الـ collection run هنا
   }
 }
 ```
@@ -147,6 +157,43 @@ script:post-response {
 // Bruno بيحل المتغيرات في النص
 const interpolated = bru.interpolate("Hello {{name}}!");
 console.log(interpolated); // "Hello Ahmed!"
+```
+
+---
+
+## Cookies Management
+
+```javascript
+// الوصول لـ cookie jar
+const jar = bru.cookies.jar();
+
+// قراءة cookie معينة
+jar.getCookies("https://api.example.com", (err, cookies) => {
+  console.log(cookies);
+});
+
+// مسح الـ cookies
+jar.removeAllCookies(() => {
+  console.log("Cookies cleared");
+});
+```
+
+---
+
+## Utility Methods
+
+```javascript
+// هل Bruno شغال في Safe Mode؟
+const isSafe = bru.isSafeMode();
+console.log("Safe mode:", isSafe); // true في الوضع الافتراضي
+
+// مسار الـ collection على الجهاز
+const collectionPath = bru.cwd();
+console.log("Collection path:", collectionPath);
+
+// منع Bruno من parsing الـ response كـ JSON
+// (مفيد للـ binary responses أو الـ raw text)
+bru.disableParsingResponseJson();
 ```
 
 ---

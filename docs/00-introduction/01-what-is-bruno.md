@@ -81,10 +81,11 @@ Bruno بيشتغل **بالكامل** من غير إنترنت. مفيش حسا�
 
 | الرقم | الوصف |
 |-------|-------|
-| 600K+ | مستخدم نشط شهرياً |
-| 40K+ | نجمة على GitHub |
-| 70+ | إصدار في 2025 |
-| 5 | بروتوكولات مدعومة |
+| [شوف العدد الحالي](https://github.com/usebruno/bruno/stargazers) | نجمة على GitHub |
+| 5 | بروتوكولات مدعومة (REST, GraphQL, gRPC, WebSocket, SOAP) |
+| مجاني | للأفراد والفرق عبر Git |
+
+> الأرقام بتتغير باستمرار - شوف [github.com/usebruno/bruno](https://github.com/usebruno/bruno) للإحصاءات الحالية.
 
 ---
 
