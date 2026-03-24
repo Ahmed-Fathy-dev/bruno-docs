@@ -1,0 +1,37 @@
+meta {
+  name: 01 - Create Post
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/posts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Test Post for Chaining",
+    "body": "This post was created as part of a chaining test",
+    "userId": 1
+  }
+}
+
+script:post-response {
+  const { expect } = require("chai");
+
+  test("Post created successfully", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("Response has an ID", function() {
+    expect(res.getBody()).to.have.property("id");
+  });
+
+  // Save ID for next requests
+  if (res.getStatus() === 201) {
+    bru.setVar("chainedPostId", res.getBody().id);
+    console.log("Post created with ID:", res.getBody().id);
+  }
+}

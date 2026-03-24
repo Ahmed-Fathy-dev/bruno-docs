@@ -1,0 +1,28 @@
+meta {
+  name: Register
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "eve.holt@reqres.in",
+    "password": "pistol"
+  }
+}
+
+script:post-response {
+  // Save new user token after registration
+  if (res.getStatus() === 200) {
+    const body = res.getBody();
+    bru.setVar("newUserId", body.id);
+    bru.setVar("authToken", body.token);
+    console.log("Registered user ID:", body.id);
+  }
+}

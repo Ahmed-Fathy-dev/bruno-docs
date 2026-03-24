@@ -1,0 +1,17 @@
+meta {
+  name: Echo Headers
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/headers
+  body: none
+  auth: none
+}
+
+headers {
+  X-My-Name: Ahmed
+  X-My-Country: Egypt
+  Accept-Language: ar
+}

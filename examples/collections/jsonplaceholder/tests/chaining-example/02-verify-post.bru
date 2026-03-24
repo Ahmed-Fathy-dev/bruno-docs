@@ -1,0 +1,29 @@
+meta {
+  name: 02 - Verify Post
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/posts/{{chainedPostId}}
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const { expect } = require("chai");
+
+  test("Post retrieved successfully", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Post title matches", function() {
+    expect(res.getBody().title).to.equal("Test Post for Chaining");
+  });
+
+  test("Post belongs to user 1", function() {
+    expect(res.getBody().userId).to.equal(1);
+  });
+
+  console.log("Verified post ID:", res.getBody().id, "- Title:", res.getBody().title);
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Posts - Declarative Assertions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/posts
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: equals 200
+  res.responseTime: lt 5000
+  res.body: isArray
+  res.body[0].id: isNumber
+  res.body[0].userId: isNumber
+  res.body[0].title: isString
+  res.body[0].body: isString
+  res.headers.content-type: contains "application/json"
+}

@@ -1,0 +1,23 @@
+meta {
+  name: PUT Echo
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/put
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "id": 1,
+    "name": "Ahmed Updated",
+    "email": "ahmed.updated@example.com"
+  }
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Create User
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Ahmed Mohamed",
+    "job": "Backend Engineer"
+  }
+}
+
+script:post-response {
+  // Save created user ID for subsequent requests
+  if (res.getStatus() === 201) {
+    const body = res.getBody();
+    bru.setVar("createdUserId", body.id);
+    console.log("Created user with ID:", body.id);
+  }
+}

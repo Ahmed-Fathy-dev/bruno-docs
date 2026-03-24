@@ -1,0 +1,16 @@
+meta {
+  name: Hidden Basic Auth
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/hidden-basic-auth/ahmed/password123
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: ahmed
+  password: password123
+}

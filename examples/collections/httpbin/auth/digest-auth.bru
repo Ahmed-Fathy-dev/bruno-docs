@@ -1,0 +1,16 @@
+meta {
+  name: Digest Auth
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/digest-auth/auth/ahmed/password123
+  body: none
+  auth: digest
+}
+
+auth:digest {
+  username: ahmed
+  password: password123
+}

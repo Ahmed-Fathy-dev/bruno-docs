@@ -1,0 +1,15 @@
+meta {
+  name: List Users (Page 2)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/users
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 2
+}

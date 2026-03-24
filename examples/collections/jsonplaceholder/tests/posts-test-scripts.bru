@@ -1,0 +1,51 @@
+meta {
+  name: Posts - Test Scripts (Chai)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/posts
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const { expect } = require("chai");
+
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Response is an array", function() {
+    expect(res.getBody()).to.be.an("array");
+  });
+
+  test("Array has 100 posts", function() {
+    expect(res.getBody()).to.have.lengthOf(100);
+  });
+
+  test("First post has all required fields", function() {
+    const post = res.getBody()[0];
+    expect(post).to.have.all.keys("id", "userId", "title", "body");
+  });
+
+  test("Post IDs are unique numbers", function() {
+    const posts = res.getBody();
+    const ids = posts.map(p => p.id);
+    const uniqueIds = [...new Set(ids)];
+    expect(uniqueIds).to.have.lengthOf(posts.length);
+  });
+
+  test("All posts have non-empty titles", function() {
+    const posts = res.getBody();
+    posts.forEach(post => {
+      expect(post.title).to.be.a("string");
+      expect(post.title.trim()).to.have.length.greaterThan(0);
+    });
+  });
+
+  test("Response time is under 5 seconds", function() {
+    expect(res.getResponseTime()).to.be.lessThan(5000);
+  });
+}

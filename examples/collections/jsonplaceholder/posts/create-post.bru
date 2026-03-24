@@ -1,0 +1,23 @@
+meta {
+  name: Create Post
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/posts
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "My New Post",
+    "body": "This is the content of my new post",
+    "userId": 1
+  }
+}

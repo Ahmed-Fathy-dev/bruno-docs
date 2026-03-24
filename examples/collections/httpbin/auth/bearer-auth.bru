@@ -1,0 +1,15 @@
+meta {
+  name: Bearer Token Auth
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/bearer
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: my-test-bearer-token-12345
+}

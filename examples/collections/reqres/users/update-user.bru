@@ -1,0 +1,18 @@
+meta {
+  name: Update User (PUT)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}{{apiPath}}/users/2
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Ahmed Mohamed",
+    "job": "Senior Backend Engineer"
+  }
+}

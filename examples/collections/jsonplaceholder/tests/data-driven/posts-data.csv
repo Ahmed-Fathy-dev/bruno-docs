@@ -1,0 +1,5 @@
+title,postBody,userId,scenario
+First Test Post,Content for first post,1,User 1 creates post
+Second Test Post,Content for second post,2,User 2 creates post
+Third Test Post,Content for third post,3,User 3 creates post
+Arabic Title Post,منشور تجريبي للتحقق من البيانات,1,Arabic content post

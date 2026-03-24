@@ -1,0 +1,15 @@
+meta {
+  name: Delayed Response (3s)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/users
+  body: none
+  auth: none
+}
+
+params:query {
+  delay: 3
+}

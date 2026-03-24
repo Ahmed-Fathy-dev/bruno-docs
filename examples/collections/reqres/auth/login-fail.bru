@@ -1,0 +1,17 @@
+meta {
+  name: Login (Fail - Missing Password)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "peter@klaven.com"
+  }
+}
